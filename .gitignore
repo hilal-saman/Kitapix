@@ -1,0 +1,25 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.lscache
+
+# VS Code
+.vscode/
+
+# .NET build outputs
+[Bb]in/
+[Oo]bj/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Private configuration
+appsettings.Development.json
+.env
+
+# WebDriver executable
+web_scraping/msedgedriver.exe

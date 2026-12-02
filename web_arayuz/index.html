@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="kitapix1-logo.png">
+    <title>Kitapix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER, LOGO VE ARAMA -->
+
+    <div class="main-container">
+        <header class="main-header">
+            <!-- KİTAPİX LOGOSU -->
+            <div class="logo">
+                <img src="kitapix1-logo.png" alt="Kitapix Logo" class="logo-img">
+            </div>
+            <!-- ARAMA KUTUSU VE CANLI SONUÇLAR -->
+            <div class="search-container">
+<input type="text" id="searchInput" placeholder="Ürün veya marka arayın..." autocomplete="off">
+                
+                <ul id="liveSearchResults" class="search-results-list"></ul>
+                
+                <button id="searchBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- HESAP MENÜSÜ VE SEPET BUTONU -->
+            <div class="header-actions">
+                <div class="auth-dropdown">
+                    <button id="authMenuBtn" class="auth-trigger-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+                        </svg>
+                        <span class="auth-btn-text">Giriş / Üye Ol ▼</span>
+                    </button>
+                    
+                    <div class="auth-dropdown-menu" id="authDropdown">
+                        <a href="#giris">Giriş Yap</a>
+                        <a href="#kayit">Üye Ol</a>
+                    </div>
+                </div>
+
+                <button id="cartBtn" class="cart-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                    </svg>
+                    Sepetim
+                    <span id="cartCount" class="badge">0</span>
+                </button>
+            </div>
+        </header>
+    </div> 
+
+    <!-- KATEGORİ MENÜSÜ  -->
+
+    <nav class="category-nav">
+
+        <div class="main-container">
+
+            <button class="mobile-category-btn">
+            ☰ Kategoriler
+            </button> 
+            
+            <ul id="categoryList">
+                <li data-category="Kitap">Kitap</li>
+                <li data-category="E-Kitap">E-Kitap</li>
+                <li data-category="Kırtasiye">Kırtasiye</li>
+                <li data-category="Hobi & Oyuncak">Hobi & Oyuncak</li>
+                <li data-category="Müzik">Müzik</li>
+                <li data-category="Elektronik">Elektronik</li>
+                <li data-category="Hediyelik Eşyalar">Hediyelik Eşyalar</li>
+                <li data-category="Spor, Outdoor">Spor & Outdoor</li>
+                <li data-category="Oyun & Konsol">Oyun & Konsol</li>
+                <li data-category="Bilgisayar & Tablet">Bilgisayar & Tablet</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ANA SAYFA -->
+
+    <div id="homeView" class="main-container">
+
+        <div class="hero-layout">
+            
+            <!-- ANA SAYFA SLIDER -->
+            <div class="hero-slider-wrapper">
+                
+                <button class="hero-nav-btn prev-btn" onclick="degistirSlide(-1)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <div class="hero-slider-section">
+                    <div class="slider-track" id="heroSliderTrack">
+                    
+                    <div class="hero-slide" onclick="window.location.hash='kategori-Kitap'" style="cursor: pointer;">
+                        <img src="kitap_banner.png" alt="Kitapix Hayatına Renk Kat">
+                    </div>
+                    
+                    <div class="hero-slide" onclick="window.location.hash='kategori-Hobi%20%26%20Oyuncak'" style="cursor: pointer;">
+                        <img src="hobi_banner.png" alt="Kitapix Hobi ve Eğlence">
+                    </div>
+                    
+                    <div class="hero-slide" onclick="window.location.hash='kategori-E-Kitap'" style="cursor: pointer;">
+                        <img src="e-kitap_banner.png" alt="Kitapix E-Kitap Keyfi">
+                    </div>
+                    
+                </div>
+
+                    <div class="hero-dots">
+                        <span class="dot active" onclick="gitSlide(0)"></span>
+                        <span class="dot" onclick="gitSlide(1)"></span>
+                        <span class="dot" onclick="gitSlide(2)"></span>
+                    </div>
+                </div>
+
+                <button class="hero-nav-btn next-btn" onclick="degistirSlide(1)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+                
+            </div>
+
+            <!-- GÜNÜN ÖNERİSİ -->
+            <div class="hero-deal-section">
+                <div class="deal-header">
+                    <span>GÜNÜN ÖNERİSİ</span>
+                </div>
+                
+                <div class="product-card">
+                    <div class="card-image-wrapper">
+                        <img src="gece_yarisi_kutuphanesi.jpg" class="product-image" alt="Gece Yarısı Kütüphanesi">
+                    </div>
+                    <div class="card-content">
+                        <div class="favorite-section">
+                            <span class="heart-icon">❤</span><span class="fav-text">2618 kişi favoriledi!</span>
+                        </div>
+                        <h3 class="product-title">Gece Yarısı Kütüphanesi</h3>
+                        <span class="product-author">Matt Haig</span>
+                        <div class="product-meta">
+                            <span class="product-publisher">Domingo Yayınevi</span>
+                        </div>
+                        <div class="card-bottom">
+                            <span class="product-price">320,00 TL</span>
+                            <button class="add-to-cart-btn" onclick="sepeteEkle(this)" data-urun="Gece Yarısı Kütüphanesi" data-fiyat="320" data-gorsel="gece_yarisi_kutuphanesi.jpg">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ÇOK SATANLAR -->
+        <section class="bestsellers-section main-container">
+            <div class="bestsellers-inner">
+
+                <div class="bestseller-header">
+                    <h2 class="bestseller-title">Çok Satanlar</h2>
+                </div>
+                
+                <div class="bestseller-tabs-container">
+                    <ul class="bestseller-tabs" id="bestsellerTabs">
+                        <li class="active" data-category="Kitap">Kitap</li>
+                        <li data-category="Kırtasiye">Kırtasiye</li>
+                        <li data-category="Hobi & Oyuncak">Hobi & Oyuncak</li>
+                        <li data-category="Müzik">Müzik</li>
+                        <li data-category="Elektronik">Elektronik</li>
+                        <li data-category="Hediyelik Eşyalar">Hediyelik Eşyalar</li>
+                    </ul>
+                </div>
+
+                <div class="slider-container">
+                    <button class="nav-btn" id="bsPrevBtn">❮</button>
+                    
+                    <div class="slider-track" id="bestsellerTrack">
+                    </div>
+                    
+                    <button class="nav-btn" id="bsNextBtn">❯</button>
+                </div>
+                
+            </div>
+        </section>
+
+    </div>
+
+    <!-- KATEGORİ SAYFASI  -->
+
+    <div id="categoryView" class="main-container" style="display: none;">
+        
+        <div class="content-top-header">
+            <div class="header-left">
+                <h2 class="section-title" id="categoryTitle" style="margin-bottom: 5px;">Kategori Adı</h2>
+                <span class="product-count" id="categoryProductCount">0 ürün listelenmektedir.</span>
+            </div>
+            <div class="header-right">
+                <button class="mobile-filter-btn" onclick="toggleMobileFilter()">Filtreler</button>
+
+                <select id="sortSelect" class="sort-dropdown">
+                    <option value="onerilen">Önerilen</option>
+                    <option value="begenilen">En Çok Beğenilen</option>
+                    <option value="fiyat-artan">En Düşük Fiyat</option>
+                    <option value="fiyat-azalan">En Yüksek Fiyat</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="page-layout">
+            <!-- KATEGORİ FİLTRELERİ -->
+            <aside class="filter-sidebar" id="categoryFilterSidebar">
+
+                <div class="mobile-sidebar-header">
+                    <h3>Filtreler</h3>
+                    <button class="close-sidebar-btn" onclick="toggleMobileFilter()">✕</button>
+                </div>
+                
+
+                <div class="filter-group">
+                    <div class="filter-group-title">
+                        <span id="brandFilterTitle">Yayınevi</span>
+                        <!--<span class="toggle-icon">▲</span>-->
+                    </div>
+                    <div class="filter-search">
+                        <input type="text" placeholder="Yayınevi Ara" id="brandSearchInput">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+                    </div>
+                    <div class="filter-list" id="brandFilterList">
+                        <p style="font-size:12px; color:#888;">Yükleniyor...</p>
+                    </div>
+                </div>
+
+                <div class="filter-group" id="authorFilterContainer">
+                    <div class="filter-group-title">
+                        <span>Yazar</span>
+                        <!--<span class="toggle-icon">▲</span>-->
+                    </div>
+                    <div class="filter-search">
+                        <input type="text" placeholder="Yazar Ara" id="authorSearchInput">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+                    </div>
+                    <div class="filter-list" id="authorFilterList">
+                        <p style="font-size:12px; color:#888;">Yükleniyor...</p>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">
+                        <span>Fiyat</span>
+                        <!--<span class="toggle-icon">▲</span>-->
+                    </div>
+                    <div class="filter-price-inputs">
+                        <input type="number" id="minPrice" placeholder="En Az">
+                        <span>-</span>
+                        <input type="number" id="maxPrice" placeholder="En Çok">
+                        <button id="priceFilterBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px; height:16px;"><path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" /></svg>
+                        </button>
+                    </div>
+                    <div class="filter-list" id="priceFilterList">
+                        </div>
+                </div>
+
+            </aside>
+            
+            <main class="main-content">
+
+                 <div class="active-filters-container" id="categoryActiveFilters" style="display: none;"></div>
+
+                <!-- KATEGORİ ÜRÜN LİSTESİ -->
+                <div class="category-product-grid" id="categoryProductGrid"></div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- ARAMA SONUÇLARI -->
+
+    <div id="searchView" class="main-container" style="display: none;">
+
+        <div class="content-top-header">
+            <div class="header-left">
+            <h2 class="section-title" id="searchTitle">Arama Sonuçları</h2>
+            <span class="product-count" id="searchProductCount">
+                0 ürün listelenmektedir.
+            </span>
+        </div>
+
+    <div class="header-right">
+
+        <button class="mobile-filter-btn" onclick="toggleMobileFilter()">Filtreler</button>
+
+        <select id="searchSortSelect" class="sort-dropdown">
+            <option value="onerilen">Önerilen</option>
+            <option value="begenilen">En Çok Beğenilen</option>
+            <option value="fiyat-artan">En Düşük Fiyat</option>
+            <option value="fiyat-azalan">En Yüksek Fiyat</option>
+        </select>
+    </div>
+</div>
+        <div class="page-layout"> 
+            
+            <!-- ARAMA FİLTRELERİ -->
+            <aside class="filter-sidebar" id="searchFilterSidebar">
+
+                <div class="mobile-sidebar-header">
+                    <h3>Filtreler</h3>
+                    <button class="close-sidebar-btn" onclick="toggleMobileFilter()">✕</button>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">
+                        <span id="searchBrandFilterTitle">Yayınevi</span>
+                        <!--<span class="toggle-icon">▲</span>-->
+                    </div>
+
+                    <div class="filter-search">
+                        <input type="text"
+                            placeholder="Yayınevi Ara"
+                            id="searchBrandSearchInput">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor">
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                    </div>
+
+                    <div class="filter-list" id="searchBrandFilterList">
+                        <p style="font-size:12px;color:#888;">Yükleniyor...</p>
+                    </div>
+                </div>
+
+                <div class="filter-group" id="searchAuthorFilterContainer">
+                    <div class="filter-group-title">
+                        <span>Yazar</span>
+                        <!--<span class="toggle-icon">▲</span>-->
+                    </div>
+
+                    <div class="filter-search">
+                        <input type="text"
+                            placeholder="Yazar Ara"
+                            id="searchAuthorSearchInput">
+
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2"
+                            stroke="currentColor">
+                            <path stroke-linecap="round"
+                                stroke-linejoin="round"
+                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                    </div>
+
+                    <div class="filter-list" id="searchAuthorFilterList">
+                        <p style="font-size:12px;color:#888;">Yükleniyor...</p>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-group-title">
+                        <span>Fiyat</span>
+                        <!--<span class="toggle-icon">▲</span>-->
+                    </div>
+
+                    <div class="filter-price-inputs">
+                        <input type="number"
+                            id="searchMinPrice"
+                            placeholder="En Az">
+
+                        <span>-</span>
+
+                        <input type="number"
+                            id="searchMaxPrice"
+                            placeholder="En Çok">
+
+                        <button id="searchPriceFilterBtn">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke-width="2"
+                                stroke="currentColor"
+                                style="width:16px;height:16px;">
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="filter-list" id="searchPriceFilterList"></div>
+                </div>
+
+            </aside>
+            
+            <main class="main-content">
+                 <div class="active-filters-container" id="searchActiveFilters" style="display: none;"></div>
+
+                <!-- ARAMA ÜRÜN LİSTESİ -->
+                <div class="category-product-grid" id="searchProductGrid"></div>
+
+                <!-- ARAMA SONUCU BULUNAMADI -->
+                <div id="searchEmptyState" class="empty-state-container" style="display: none;">
+                    <div class="empty-state-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75l-2.489-2.489m0 0a3.375 3.375 0 10-4.773-4.773 3.375 3.375 0 004.774 4.774zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75h.008v.008H9.75V9.75zm3 0h.008v.008H12.75V9.75zm-1.5 3h.008v.008H11.25v-.008z" />
+                        </svg>
+                    </div>
+                    <h3 class="empty-state-title">Aradığınız kriterlere göre ürün bulunamadı...</h3>
+                    <button onclick="window.location.hash='anasayfa'" class="checkout-btn" style="width: auto; padding: 12px 30px; margin-top: 10px; border-radius: 8px;">Hemen Alışverişe Başla</button>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ÜRÜN DETAY SAYFASI -->
+    <section id="productDetailView" style="display: none;">
+
+        <!-- DİNAMİK ÜRÜN DETAYI -->
+        <div id="productDetailContent">
+            Ürün detayları yükleniyor...
+        </div>
+
+    </section>
+
+    <!-- FAVORİLERİM SAYFASI -->
+
+    <section id="favoritesView" class="main-container" style="display: none;">
+        <h2>Favorilerim</h2>
+
+        <!-- FAVORİ ÜRÜN LİSTESİ -->
+        <div id="favoriteProductGrid" class="category-product-grid"></div>
+    </section>
+
+    <!-- SEPET SAYFASI -->
+
+    <div id="cartView" class="main-container" style="display: none;">
+        
+        <div class="cart-layout">
+            <!-- SEPETTEKİ ÜRÜNLER -->
+            <div class="cart-items-section">
+                <h2>Sepetim</h2>
+                <div id="cartItemList">
+                    </div>
+            </div>
+
+            <!-- SİPARİŞ ÖZETİ -->
+            <div class="cart-summary-section" id="cartSummarySection">
+                <h3>Sipariş Özeti</h3>
+                <div class="summary-row">
+                    <span>Ara Toplam:</span>
+                    <span id="cartSubtotal">0,00 TL</span>
+                </div>
+                <button type="button" class="checkout-btn" onclick="siparisiTamamla(this)">
+                    Alışverişi Tamamla
+                </button>
+            </div>
+        </div>
+
+        <!-- SEPETE GÖRE ÜRÜN ÖNERİLERİ -->
+        <section class="apriori-recommendations">
+            <div class="recommendation-header">
+                <h2 class="section-title">İlginizi Çekebilecek Ürünler</h2>
+                
+                <div class="recommendation-tabs">
+                    <button class="tab-btn active" id="btnTabProduct">Sepetteki Ürünlere Göre</button>
+                    <button class="tab-btn" id="btnTabCategory">Sepetteki Kategorilere Göre</button>
+                </div>
+            </div>
+
+            <div class="slider-container">
+                <button id="prevAiBtn" class="nav-btn">❮</button>
+                <div class="slider-track" id="aiProductGrid">
+                </div>
+                <button id="nextAiBtn" class="nav-btn">❯</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- SİPARİŞLERİM SAYFASI -->
+
+    <section id="ordersView" class="main-container" style="display: none;">
+        <h2>Siparişlerim</h2>
+        <!-- GEÇMİŞ SİPARİŞLER -->
+        <div id="orderList"></div>
+
+        <!-- SİPARİŞ GEÇMİŞİNE GÖRE ÖNERİLER -->
+        <section id="orderRecommendations" style="display: none;">
+            <div class="recommendation-header">
+                <h2 class="section-title">Satın Aldıklarınıza Göre Öneriler</h2>
+            </div>
+
+            <div class="slider-container">
+                <button type="button" id="prevOrderRecBtn" class="nav-btn"
+                        aria-label="Önceki öneriler">❮</button>
+
+                <div id="orderRecommendationTrack" class="slider-track"></div>
+
+                <button type="button" id="nextOrderRecBtn" class="nav-btn"
+                        aria-label="Sonraki öneriler">❯</button>
+            </div>
+        </section>
+    </section>
+
+    <!-- GİRİŞ YAP SAYFASI -->
+
+    <div id="loginView" class="main-container auth-page" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-header-text">
+                <h2>Kitapix</h2>
+                <p>Giriş yap ya da hemen üye ol.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="window.location.hash='giris'">Giriş Yap</button>
+                <button class="auth-tab" onclick="window.location.hash='kayit'">Üye Ol</button>
+            </div>
+
+            <!-- GİRİŞ FORMU -->
+            <form id="form-login" class="auth-form active" onsubmit="event.preventDefault()" novalidate>
+                <div class="input-group">
+                    <input type="email" id="login-email" class="auth-input" placeholder="E-posta Adresiniz" required>
+                    <span id="err-login-email" class="error-text">Lütfen e-posta adresinizi giriniz.</span>
+                </div>
+                
+                <div class="input-group auth-input-wrapper">
+                    <input type="password" id="loginPagePassword" class="auth-input" placeholder="Şifre" required>
+                    
+                    <span class="toggle-password" onclick="togglePassword('loginPagePassword')">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:20px; height:20px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                        </svg>
+                    </span>
+                    
+                    <span id="err-login-sifre" class="error-text">Lütfen şifrenizi giriniz.</span>
+                </div>
+
+                <div style="text-align: right; margin-bottom: 15px; margin-top: -5px;">
+                    <a href="#sifremi-unuttum" style="color: rgba(226, 10, 20, 0.9); font-size: 13px; font-weight: 600; text-decoration: underline;">Şifremi Unuttum?</a>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">GİRİŞ YAP</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ÜYE OL SAYFASI -->
+
+    <div id="registerView" class="main-container auth-page" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-header-text">
+                <h2>Kitapix Kültür, Sanat ve Eğlence Dünyası</h2>
+                <p>Giriş yap ya da hemen üye ol; kültür, sanat ve eğlence dolu alışveriş deneyimini keşfet.</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab" onclick="window.location.hash='giris'">Giriş Yap</button>
+                <button class="auth-tab active" onclick="window.location.hash='kayit'">Üye Ol</button>
+            </div>
+
+<!-- KAYIT FORMU -->
+<form id="form-register" class="auth-form active" onsubmit="event.preventDefault()" novalidate>
+        <div class="auth-row">
+            <div class="input-group">
+                <input type="text" id="reg-ad" class="auth-input" placeholder="Adınız" required>
+                <span id="err-ad" class="error-text">Lütfen adınızı giriniz.</span>
+            </div>
+            <div class="input-group">
+                <input type="text" id="reg-soyad" class="auth-input" placeholder="Soyadınız" required>
+                <span id="err-soyad" class="error-text">Lütfen soyadınızı giriniz.</span>
+            </div>
+        </div>
+        
+        <div class="input-group">
+            <input type="email" id="reg-email" class="auth-input" placeholder="E-posta Adresiniz" required>
+            <span id="err-email" class="error-text">Lütfen e-posta adresinizi giriniz.</span>
+        </div>
+        
+        <div class="input-group auth-input-wrapper">
+            <input type="password" id="registerPagePassword" class="auth-input" placeholder="Şifre" required>
+            
+            <span class="toggle-password" onclick="togglePassword('registerPagePassword')">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:20px; height:20px;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                </svg>
+            </span>
+            
+            <span id="err-sifre" class="error-text">Lütfen şifrenizi giriniz.</span>
+        </div>
+
+        <div class="password-rules">
+            <span id="rule-length">✔ 6 Karakter</span>
+            <span id="rule-letter">✔ 1 Harf</span>
+            <span id="rule-number">✔ 1 Rakam</span>
+        </div>
+
+        <div id="password-warning" class="error-text">
+            Şifreniz en az 6 karakter, 1 harf ve 1 rakam içermelidir.
+        </div>
+
+        <button type="submit" class="auth-submit-btn">ÜYE OL</button>
+        </form>
+        </div>
+    </div>
+
+    <!-- ŞİFREMİ UNUTTUM SAYFASI -->
+
+    <div id="forgotPasswordView" class="main-container auth-page" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-header-text">
+                <h2>Şifremi Unuttum</h2>
+                <p id="forgot-subtitle">Lütfen kayıt olduğunuz e-posta adresinizi yazınız. Şifre sıfırlama doğrulama kodu gönderilecektir.</p>
+            </div>
+
+            <!-- ŞİFRE SIFIRLAMA - E-POSTA -->
+            <form id="form-forgot-step1" class="auth-form active" onsubmit="event.preventDefault()" novalidate>
+                <div class="input-group">
+                    <input type="email" id="forgot-email" class="auth-input" placeholder="E-posta Adresiniz" required>
+                    <span id="err-forgot-email" class="error-text"> Lütfen e-posta adresinizi giriniz.</span>
+                </div>
+                <button type="submit" class="auth-submit-btn">Şifre Sıfırlama Kodu Gönder ❯</button>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <a href="#giris" style="color: var(--text-muted); font-size: 13px; text-decoration: none; font-weight: 600;">❮ Giriş Ekranına Dön</a>
+                </div>
+            </form>
+
+            <!-- ŞİFRE SIFIRLAMA - DOĞRULAMA KODU -->
+            <form id="form-forgot-step2" class="auth-form" style="display: none;" onsubmit="event.preventDefault()" novalidate>
+                <div class="input-group">
+                    <input type="text" id="forgot-code" class="auth-input" placeholder="6 Haneli Doğrulama Kodu" maxlength="6" style="text-align: center; font-size: 18px; letter-spacing: 4px;" required>
+                    <span id="err-forgot-code" class="error-text">Lütfen 6 haneli doğrulama kodunu giriniz.</span>
+                </div>
+                
+                <div class="test-hint-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                    </svg>
+                    <span>Test Ortamı Notu: Doğrulama kodunuz <b id="test-otp-code">---</b></span>
+                </div>
+
+                <button type="submit" class="auth-submit-btn">Kodu Doğrula ❯</button>
+            </form>
+
+            <!-- ŞİFRE SIFIRLAMA - YENİ ŞİFRE -->
+            <form id="form-forgot-step3" class="auth-form" style="display: none;" onsubmit="event.preventDefault()" novalidate>
+                <div class="input-group auth-input-wrapper">
+                    <input type="password" id="forgot-new-pass" class="auth-input" placeholder="Yeni Şifreniz" required>
+                    <span class="toggle-password" onclick="togglePassword('forgot-new-pass')">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:20px; height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+                    </span>
+                </div>
+
+                <div class="input-group auth-input-wrapper">
+                    <input type="password" id="forgot-new-pass-confirm" class="auth-input" placeholder="Yeni Şifreniz (Tekrar)" required>
+                    <span class="toggle-password" onclick="togglePassword('forgot-new-pass-confirm')">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width:20px; height:20px;"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+                    </span>
+                    <span id="err-forgot-pass" class="error-text">
+                        Lütfen yeni şifrenizi ve şifre tekrarını giriniz.
+                    </span>
+                </div>
+
+                <div class="password-rules" style="margin-top: -5px; margin-bottom: 15px;">
+                    <span id="rule-forgot-length">✔ 6 Karakter</span>
+                    <span id="rule-forgot-letter">✔ 1 Harf</span>
+                    <span id="rule-forgot-number">✔ 1 Rakam</span>
+                </div>
+
+                <button type="submit" class="auth-submit-btn" style="background-color: #084793;">Şifremi Güncelle ✓</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+     
+    <footer class="site-footer">
+        <div class="main-container">
+
+            <div class="footer-layout">
+
+                <!-- FOOTER KATEGORİ BAĞLANTILARI -->
+                <div class="footer-categories">
+                    <h3>Kategoriler</h3>
+
+                    <div class="footer-category-list">
+                        <a href="#kategori-Kitap">Kitap</a>
+                        <a href="#kategori-E-Kitap">E-Kitap</a>
+                        <a href="#kategori-Kırtasiye">Kırtasiye</a>
+                        <a href="#kategori-Hobi%20%26%20Oyuncak">Hobi &amp; Oyuncak</a>
+                        <a href="#kategori-Müzik">Müzik</a>
+                        <a href="#kategori-Elektronik">Elektronik</a>
+                        <a href="#kategori-Hediyelik%20Eşyalar">Hediyelik Eşyalar</a>
+                        <a href="#kategori-Spor%2C%20Outdoor">Spor &amp; Outdoor</a>
+                        <a href="#kategori-Oyun%20%26%20Konsol">Oyun &amp; Konsol</a>
+                        <a href="#kategori-Bilgisayar%20%26%20Tablet">Bilgisayar &amp; Tablet</a>
+                    </div>
+                </div>
+
+                <!-- FOOTER HESAP BAĞLANTILARI -->
+                <div class="footer-account">
+                    <h3>Hesabım</h3>
+
+                    <a href="#giris">Giriş Yap</a>
+                    <a href="#siparislerim">Siparişlerim</a>
+                    <a href="#favorilerim">Favorilerim</a>
+                    <a href="#sepet">Sepetim</a>
+                </div>
+
+            </div>
+
+            <!-- TELİF HAKKI -->
+            <div class="footer-bottom">
+                © 2026 Kitapix. Tüm hakları saklıdır.
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT BAĞLANTISI -->
+    <script src="app.js"></script>
+</body>
+</html>
